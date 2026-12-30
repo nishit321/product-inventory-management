@@ -1,0 +1,37 @@
+<header>
+  <p role="status">
+    <strong>
+      {{ result().importedRows | number }} of {{ result().totalRows | number }} rows imported.
+    </strong>
+    @if (result().failedRows) {
+      {{ result().failedRows | number }} skipped because of the problems below.
+    }
+  </p>
+  <button matButton type="button" (click)="dismiss.emit()">Dismiss</button>
+</header>
+
+@if (visibleErrors().length) {
+  <div class="errors" tabindex="0" role="region" aria-label="Import problems">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Row</th>
+          <th scope="col">Column</th>
+          <th scope="col">Problem</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (error of visibleErrors(); track $index) {
+          <tr>
+            <td>{{ error.row }}</td>
+            <td>{{ error.column }}</td>
+            <td>{{ error.message }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    @if (hiddenErrors()) {
+      <p class="more">And {{ hiddenErrors() | number }} more problems.</p>
+    }
+  </div>
+}

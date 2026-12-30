@@ -1,0 +1,35 @@
+<form [formGroup]="form" role="search" aria-label="Filter products">
+  <mat-form-field class="search" subscriptSizing="dynamic">
+    <mat-label>Search SKU or name</mat-label>
+    <input matInput type="search" formControlName="search" />
+  </mat-form-field>
+  <mat-form-field subscriptSizing="dynamic">
+    <mat-label>Category</mat-label>
+    <mat-select formControlName="category">
+      <mat-option value="">All categories</mat-option>
+      @for (category of categories(); track category) {
+        <mat-option [value]="category">{{ category }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+  <mat-form-field subscriptSizing="dynamic" floatLabel="always">
+    <mat-label>Purchased from</mat-label>
+    <input matInput type="date" formControlName="purchasedFrom" />
+  </mat-form-field>
+  <mat-form-field subscriptSizing="dynamic" floatLabel="always">
+    <mat-label>Purchased to</mat-label>
+    <input matInput type="date" formControlName="purchasedTo" />
+  </mat-form-field>
+  <mat-form-field subscriptSizing="dynamic">
+    <mat-label>Min price</mat-label>
+    <input matInput type="number" min="0" step="any" formControlName="minPrice" />
+  </mat-form-field>
+  <mat-form-field subscriptSizing="dynamic">
+    <mat-label>Max price</mat-label>
+    <input matInput type="number" min="0" step="any" formControlName="maxPrice" />
+  </mat-form-field>
+  <button matButton type="button" (click)="form.reset()">Clear filters</button>
+</form>
+@for (message of errors(); track message) {
+  <p class="error" role="alert">{{ message }}</p>
+}

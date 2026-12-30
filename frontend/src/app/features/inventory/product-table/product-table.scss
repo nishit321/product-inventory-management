@@ -1,0 +1,39 @@
+:host {
+  display: block;
+  overflow: hidden;
+  --mat-table-row-item-outline-color: var(--mat-sys-outline-variant);
+}
+
+.progress {
+  height: 4px;
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+th {
+  white-space: nowrap;
+}
+
+td {
+  overflow-wrap: anywhere;
+  min-width: 90px;
+}
+
+.numeric {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.empty {
+  height: 160px;
+  text-align: center;
+  color: var(--mat-sys-on-surface-variant);
+
+  strong {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--mat-sys-on-surface);
+  }
+}

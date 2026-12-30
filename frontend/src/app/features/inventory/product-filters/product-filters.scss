@@ -1,0 +1,31 @@
+:host {
+  display: block;
+  padding: 16px;
+}
+
+form {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr));
+  align-items: center;
+  gap: 12px;
+}
+
+@media (min-width: 600px) {
+  .search {
+    grid-column: span 2;
+  }
+}
+
+/* The default height cuts off the bottom of the date text */
+input[type='date'] {
+  height: 28px;
+}
+
+button {
+  justify-self: start;
+}
+
+.error {
+  margin: 12px 0 0;
+  color: var(--mat-sys-error);
+}

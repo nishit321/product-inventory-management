@@ -1,0 +1,53 @@
+<main>
+  <header>
+    <h1>Product Inventory</h1>
+    <input
+      #fileInput
+      type="file"
+      accept=".xlsx"
+      hidden
+      aria-label="Excel file"
+      (change)="onFileSelected(fileInput)"
+    />
+    <div class="actions">
+      <a matButton href="sample-products.xlsx" download>Download sample</a>
+      <button
+        matButton="filled"
+        type="button"
+        class="import"
+        [disabled]="store.importing()"
+        (click)="fileInput.click()"
+      >
+        {{ store.importing() ? 'Importing…' : 'Import Data' }}
+      </button>
+    </div>
+  </header>
+
+  @if (store.importError(); as message) {
+    <div class="alert" role="alert">
+      <span><strong>Import failed.</strong> {{ message }}</span>
+      <button matButton type="button" (click)="store.dismissImport()">Dismiss</button>
+    </div>
+  }
+  @if (store.importResult(); as result) {
+    <app-import-result [result]="result" (dismiss)="store.dismissImport()" />
+  }
+  @if (store.loadError(); as message) {
+    <div class="alert" role="alert">
+      <span><strong>Could not load the inventory.</strong> {{ message }}</span>
+      <button matButton type="button" (click)="store.reload()">Try again</button>
+    </div>
+  }
+
+  <app-summary-cards [summary]="store.summary()" />
+  <app-product-filters
+    [categories]="store.categories() ?? []"
+    (filterChange)="store.updateFilter($event)"
+  />
+  <app-product-table
+    [page]="store.products()"
+    [query]="store.query()"
+    [loading]="store.loading()"
+    (queryChange)="store.updateQuery($event)"
+  />
+</main>
